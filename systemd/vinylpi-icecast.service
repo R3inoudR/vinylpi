@@ -1,0 +1,20 @@
+[Unit]
+Description=VinylPi dedicated Icecast instance
+After=network.target
+
+[Service]
+LogNamespace=vinylpi
+Type=simple
+DynamicUser=yes
+LoadCredential=icecast.xml:/etc/vinylpi/icecast.xml
+LogsDirectory=vinylpi-icecast
+ExecStart=/usr/bin/icecast2 -c ${CREDENTIALS_DIRECTORY}/icecast.xml
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

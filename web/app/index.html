@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>VinylPi</title><link rel="icon" href="/brand-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><script src="/playback.js" defer></script></head><body>
+<div id="vp-design" aria-label="VinylPi">
+  <header class="vp-head">
+    <button type="button" class="vp-brand" id="vp-home" aria-label="VinylPi — Now playing"><img class="vp-disc" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPlZpbnlsUGkgcmVjb3JkIG1hcms8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5BIGRhcmsgdmlueWwgcmVjb3JkIHdpdGggYSBtaW50IGxhYmVsIGFuZCBjcmVhbSBhdWRpbyB3YXZlZm9ybS48L2Rlc2M+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIj4KICAgIDxjaXJjbGUgcj0iODIiIGZpbGw9IiMwNzEyMTciIHN0cm9rZT0iIzQ4NjI2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyNzQzNGEiIHN0cm9rZS13aWR0aD0iMiI+PGNpcmNsZSByPSI3MCIvPjxjaXJjbGUgcj0iNjAiLz48Y2lyY2xlIHI9IjUwIi8+PC9nPgogICAgPGNpcmNsZSByPSIzMSIgZmlsbD0iI2E4ZTg4ZiIvPgogICAgPGNpcmNsZSByPSI2IiBmaWxsPSIjMTAyNTJiIi8+CiAgICA8cGF0aCBkPSJNLTY5IDNoMTZsOC0xNyAxMiAzNCAxMS0yNSA5IDhoMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZjBkNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><span>Vinyl<span style="color:var(--vp-accent)">Pi</span></span></button>
+
+  </header>
+
+  <div class="vp-playback-actions"><button type="button" class="vp-theme-trigger" id="vp-play-on" aria-haspopup="dialog" aria-expanded="false" aria-controls="vp-playback"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M2 13a9 9 0 0 1 9 9M2 17a5 5 0 0 1 5 5"/><circle cx="2" cy="22" r="1"/></svg><span id="vp-play-on-label">Play on</span></button></div>
+  <main class="vp-main">
+    <div class="vp-view-settings"><button type="button" class="vp-theme-trigger" id="vp-view-toggle" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="vp-view-menu"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="4" x2="20" y1="12" y2="12" />
+  <line x1="4" x2="20" y1="6" y2="6" />
+  <line x1="4" x2="20" y1="18" y2="18" />
+</svg><span class="vp-view-label">Menu</span></button><div class="vp-theme-menu vp-view-menu" id="vp-view-menu" popover="auto" role="menu" aria-label="Menu"><div id="vp-view-main"><button type="button" class="vp-theme-option" id="vp-info-toggle" role="menuitemcheckbox" aria-checked="true"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" />
+</svg>Show playback details<!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-check vp-theme-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg></button><button type="button" class="vp-theme-option" id="vp-display-toggle" role="menuitem"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-maximize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</svg>Listening view</button><button type="button" class="vp-theme-option" role="menuitem" data-page="system"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-settings-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 7h-9" />
+  <path d="M14 17H5" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>System</button></div></div></div>
+    <section id="vp-playing" aria-label="Now playing">
+      <div class="vp-hero">
+        <div id="vp-artwork" class="vp-art vp-idle-art" role="img" aria-label="Illustrative album artwork for Connecting…"><div class="vp-idle-disc"></div></div>
+        <div class="vp-trackinfo" aria-live="polite">
+          <h1 id="vp-title">Connecting…</h1>
+          <p class="vp-artist" id="vp-artist"></p>
+          <p class="vp-album" id="vp-album"></p>
+          <div class="vp-recognized"><div><strong id="vp-recognition">Connecting to device…</strong><span id="vp-recency"></span><div class="vp-status-caption"></div></div></div>
+
+        </div>
+      </div>
+    </section>
+    <section id="vp-system" aria-label="System" hidden><button type="button" class="vp-inline vp-log-back" data-page="playing"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>Back to now playing</button>
+      <h2 class="vp-sectiontitle">System</h2><p class="vp-description">Device status, stream settings and appearance.</p>
+      <div class="vp-service"><span class="vp-service-icon"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-audio-lines"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" />
+</svg></span><div><div class="vp-service-name">Audio input</div><div class="vp-service-description">Receives sound from your turntable.</div></div><div class="vp-service-actions"><span class="vp-pill" data-health="stream">Checking…</span><button type="button" class="vp-button" data-restart="stream" hidden>Restart service</button></div></div>
+      <div class="vp-service"><span class="vp-service-icon"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-radio"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+  <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+  <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+</svg></span><div><div class="vp-service-name">Audio sharing</div><div class="vp-service-description">Keeps the sound ready to share.</div></div><div class="vp-service-actions"><span class="vp-pill" data-health="icecast">Checking…</span><button type="button" class="vp-button" data-restart="icecast" hidden>Restart service</button></div></div>
+      <div class="vp-service"><span class="vp-service-icon"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-scan-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" />
+</svg></span><div><div class="vp-service-name">Song recognition</div><div class="vp-service-description" id="vp-rec-service">Finds the song title, artist and cover.</div></div><div class="vp-service-actions"><span class="vp-pill" data-health="recognition">Checking…</span><button type="button" class="vp-button" data-restart="recognition" hidden>Restart service</button></div></div>
+      <div class="vp-service"><span class="vp-service-icon"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-network"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</svg></span><div><div class="vp-service-name">Audio stream</div><div class="vp-service-description">Sends music and song details to your speakers and apps.</div></div><div class="vp-service-actions"><span class="vp-pill" data-health="proxy">Checking…</span><button type="button" class="vp-button" data-restart="proxy" hidden>Restart service</button></div></div>
+
+      <div class="vp-config-row vp-appearance-settings"><div><strong>Appearance</strong><p>Choose a theme for this browser.</p></div><div class="vp-theme-tiles" role="radiogroup" aria-label="Theme"><button type="button" class="vp-theme-tile" role="radio" aria-checked="false" data-theme-choice="auto"><span class="vp-theme-preview" aria-hidden="true"><span></span></span><strong>Auto</strong><small>Follows your system</small></button><button type="button" class="vp-theme-tile" role="radio" aria-checked="true" data-theme-choice="vinyl"><span class="vp-theme-preview" aria-hidden="true"><span></span></span><strong>Deep Groove</strong><small>VinylPi original</small></button><button type="button" class="vp-theme-tile" role="radio" aria-checked="false" data-theme-choice="light"><span class="vp-theme-preview" aria-hidden="true"><span></span></span><strong>Paper Sleeve</strong><small>Light</small></button><button type="button" class="vp-theme-tile" role="radio" aria-checked="false" data-theme-choice="dark"><span class="vp-theme-preview" aria-hidden="true"><span></span></span><strong>After Hours</strong><small>Dark</small></button></div></div><div class="vp-config-row vp-configuration-settings"><div><strong>Configuration</strong><p id="vp-config-state" role="status">Audio, recognition, network and log settings.</p></div><button type="button" class="vp-button" id="vp-configure"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-settings-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 7h-9" />
+  <path d="M14 17H5" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>Configure</button></div><details class="vp-technical" id="vp-technical">
+        <summary><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg><span><strong>Technical details</strong><small>ALSA / FFmpeg · ICY · ShazamIO · runtime configuration</small></span></summary>
+        <dl class="vp-detail-grid">
+          <div><dt>Encoder / audio format</dt><dd id="vp-technical-quality">MP3 / libmp3lame · 44100 Hz · 2 ch · 320 kb/s</dd></div>
+          <div><dt>Recognition engine</dt><dd id="vp-technical-recognition">ShazamIO · interval 30 s · sample 12 s @ 16 kHz mono</dd></div>
+          <div><dt>Stream URL</dt><dd><code id="vp-technical-stream">http://&lt;your-device&gt;:8001/vinyl.mp3</code></dd></div>
+        </dl>
+
+        <details class="vp-diagnostics"><summary>Diagnostics · current detection &amp; transport</summary>
+        <p class="vp-setting-help">Read-only data for troubleshooting song recognition and metadata delivery. These values follow the detected track.</p>
+        <dl class="vp-detail-grid">
+          <div><dt>ICY StreamTitle</dt><dd id="vp-technical-track"> - Connecting…</dd></div>
+          <div><dt>Icecast upstream</dt><dd><code id="vp-technical-upstream">http://127.0.0.1:8000/vinyl.mp3</code> · loopback only</dd></div>
+          <div><dt>ICY StreamUrl / artwork</dt><dd><code id="vp-technical-artwork">Not available</code></dd></div>
+          <div><dt>Hardware probe</dt><dd><span id="vp-hardware-state">Capture format is verified when settings are applied.</span></dd></div>
+        </dl>
+        <p class="vp-detail-caption">Current metadata JSON</p>
+        <pre class="vp-detail-data" id="vp-technical-json"></pre>
+        </details>
+
+      </details><div class="vp-system-actions" aria-label="System controls"><button type="button" class="vp-button" id="vp-logs-link"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-scroll-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 12h-5" />
+  <path d="M15 8h-5" />
+  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+</svg>View logs</button><button type="button" class="vp-button" data-action="restart-all"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-rotate-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</svg>Restart services</button><button type="button" class="vp-button" data-action="reboot"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-refresh-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>Reboot system</button><button type="button" class="vp-button vp-danger" data-action="shutdown"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-power"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v10" />
+  <path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
+</svg>Shutdown system</button></div>
+      <p class="vp-action-note" id="vp-action-result" role="status"></p>
+    </section>
+    <section id="vp-logs" aria-label="System" hidden>
+      <button type="button" class="vp-inline vp-log-back" id="vp-log-back"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>Back to status</button>
+      <div class="vp-loghead"><div><h2 class="vp-sectiontitle">Logs</h2><p class="vp-description" style="margin:0">Recent activity from your music system.</p></div><span class="vp-pill">Live logs</span></div>
+      <div class="vp-logbar"><div class="vp-log-filter-group"><button type="button" class="vp-filter" id="vp-log-services-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="vp-log-services-menu"><span>Service</span><span data-filter-count="services" class="vp-filter-count">All</span><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg></button><div class="vp-log-filter-menu" id="vp-log-services-menu" popover="auto" role="dialog" aria-label="Filter service"><div class="vp-filter-actions"><button type="button" data-log-select="services">Select all</button><button type="button" data-log-clear="services">Clear</button></div><label><input type="checkbox" data-log-kind="services" value="stream" checked>Audio input</label><label><input type="checkbox" data-log-kind="services" value="icecast" checked>Audio sharing</label><label><input type="checkbox" data-log-kind="services" value="recognition" checked>Song recognition</label><label><input type="checkbox" data-log-kind="services" value="proxy" checked>Audio stream</label><label><input type="checkbox" data-log-kind="services" value="web" checked>Web interface</label><label><input type="checkbox" data-log-kind="services" value="control" checked>Management</label><label><input type="checkbox" data-log-kind="services" value="journal" checked>Log storage</label></div></div><div class="vp-log-filter-group"><button type="button" class="vp-filter" id="vp-log-levels-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="vp-log-levels-menu"><span>Severity</span><span data-filter-count="levels" class="vp-filter-count">All</span><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg></button><div class="vp-log-filter-menu" id="vp-log-levels-menu" popover="auto" role="dialog" aria-label="Filter severity"><div class="vp-filter-actions"><button type="button" data-log-select="levels">Select all</button><button type="button" data-log-clear="levels">Clear</button></div><label><input type="checkbox" data-log-kind="levels" value="debug" checked>Debug</label><label><input type="checkbox" data-log-kind="levels" value="info" checked>Info</label><label><input type="checkbox" data-log-kind="levels" value="warning" checked>Warning</label><label><input type="checkbox" data-log-kind="levels" value="error" checked>Error</label></div></div><button type="button" class="vp-button" id="vp-wrap" aria-pressed="true" data-tooltip="Wrap long lines to fit the window"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-wrap-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="3" x2="21" y1="6" y2="6" />
+  <path d="M3 12h15a3 3 0 1 1 0 6h-4" />
+  <polyline points="16 16 14 18 16 20" />
+  <line x1="3" x2="10" y1="18" y2="18" />
+</svg>Wrap</button><button type="button" class="vp-button" id="vp-plain" aria-pressed="false" data-tooltip="Show logs without colours"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 6.1H3" />
+  <path d="M21 12.1H3" />
+  <path d="M15.1 18H3" />
+</svg>Plain</button><button type="button" class="vp-button" id="vp-download" data-tooltip="Save the selected log lines"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</svg>Download</button></div>
+      <div class="vp-logscroll" role="region" aria-label="Service log output"><pre class="vp-log vp-wrap" id="vp-log-output" aria-label="Live service log lines"></pre></div>
+      <div class="vp-log-actions"><button type="button" class="vp-button vp-danger" data-action="clear-logs"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-trash-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 6h18" />
+  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+  <line x1="10" x2="10" y1="11" y2="17" />
+  <line x1="14" x2="14" y1="11" y2="17" />
+</svg>Clear logs</button></div><span class="vp-sr" id="vp-download-status" role="status"></span>
+    </section>
+  </main>
+  <footer class="vp-foot"><div class="vp-status-strip"><button type="button" class="vp-inline" id="vp-system-link">All systems healthy<!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></button></div><span class="vp-footer-tagline">Analog soul. Digital reach.</span></footer>
+  <div class="vp-display-exit"><button type="button" class="vp-exit-icon" id="vp-display-exit" aria-label="Exit listening view" data-tooltip="Exit listening view · Esc"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-minimize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+  <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+</svg></button></div>
+
+  <dialog class="vp-confirm vp-playback-dialog" id="vp-playback" aria-labelledby="vp-playback-title">
+    <div class="vp-playback-heading"><h3 id="vp-playback-title">Play on</h3><button type="button" class="vp-button" id="vp-playback-close" aria-label="Close player selection">×</button></div>
+    <div class="vp-playback-content">
+    <p class="vp-playback-note">Play on one or more players. Playback continues after you close this page.</p>
+    <p id="vp-playback-message" role="status">Loading players…</p>
+    <form id="vp-airplay-pair" class="vp-airplay-pair" hidden>
+      <strong id="vp-airplay-pair-title">Pair AirPlay device</strong>
+      <p id="vp-airplay-pair-message">Enter the code shown on your TV.</p>
+      <label>AirPlay code<input id="vp-airplay-pin" type="text" inputmode="numeric" autocomplete="off" maxlength="10" pattern="([0-9]{4}|[0-9]{8}|[0-9]{3}-[0-9]{2}-[0-9]{3})" required></label>
+      <div class="vp-playback-row"><button class="vp-button" type="submit" id="vp-airplay-pair-submit">Pair device</button><button class="vp-button" type="button" id="vp-airplay-pair-cancel">Cancel</button></div>
+    </form>
+    <div class="vp-playback-heading"><h4>Available players</h4><button type="button" class="vp-button" id="vp-playback-refresh">Refresh</button></div>
+    <div id="vp-playback-devices"></div>
+    <p class="vp-playback-note">Press Play to add a player, or Stop to stop only that player. Starting playback replaces its current audio.</p>
+    <p class="vp-playback-note">Adding or removing an AirPlay player may briefly interrupt the other AirPlay players. Supported Cast players join the same synchronized session. Google Home speaker groups also work. Timing between Cast and AirPlay can differ.</p>
+    <details><summary>Device not listed?</summary><p>Keep VinylPi and the player on the same network. For a separate network, discovery and audio access must be allowed by your router.</p>
+      <form id="vp-playback-add"><label>Device type<select id="vp-playback-protocol"></select></label><label>IP address<input id="vp-playback-host" type="text" placeholder="192.168.1.50" maxlength="45" required></label><button class="vp-button" id="vp-playback-add-submit" type="submit">Find device</button></form>
+    </details>
+    <details><summary>Use the stream in another app</summary><p>Copy this address into a player that accepts an MP3 radio stream. The player must be able to reach VinylPi on your network.</p>
+      <label for="vp-stream-url">Stream URL</label><input id="vp-stream-url" readonly spellcheck="false"><div class="vp-playback-row"><button class="vp-button" type="button" id="vp-stream-copy">Copy URL</button><a class="vp-button" href="/api/playback/playlist" download="VinylPi.m3u">Download playlist</a></div>
+      <p><a href="/player-guide.html" target="_blank" rel="noopener">Player setup guides ↗</a></p>
+    </details>
+    </div>
+    <div id="vp-device-options" class="vp-device-options" popover="auto" role="menu" aria-label="Player options">
+      <strong id="vp-device-options-title"></strong><button type="button" class="vp-button" id="vp-device-pair-action" role="menuitem">Pair device</button>
+    </div>
+  </dialog>
+  <dialog class="vp-confirm" id="vp-confirm" aria-labelledby="vp-confirm-title" aria-describedby="vp-confirm-description"><form method="dialog"><h3 id="vp-confirm-title">Restart services?</h3><p id="vp-confirm-description">Playback will be interrupted briefly.</p><div class="vp-confirm-actions"><button class="vp-button" value="cancel">Cancel</button><button class="vp-button" id="vp-confirm-accept" value="confirm">Restart services</button></div></form></dialog>
+  <dialog id="vp-port-guard" class="vp-port-guard" aria-labelledby="vp-port-title" aria-describedby="vp-port-message">
+    <header class="vp-port-header"><button type="button" class="vp-brand" id="vp-port-home" aria-label="VinylPi — return to Now playing; cancel pending port change"><img class="vp-disc" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPlZpbnlsUGkgcmVjb3JkIG1hcms8L3RpdGxlPgogIDxkZXNjIGlkPSJkZXNjIj5BIGRhcmsgdmlueWwgcmVjb3JkIHdpdGggYSBtaW50IGxhYmVsIGFuZCBjcmVhbSBhdWRpbyB3YXZlZm9ybS48L2Rlc2M+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgOTYpIj4KICAgIDxjaXJjbGUgcj0iODIiIGZpbGw9IiMwNzEyMTciIHN0cm9rZT0iIzQ4NjI2OSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyNzQzNGEiIHN0cm9rZS13aWR0aD0iMiI+PGNpcmNsZSByPSI3MCIvPjxjaXJjbGUgcj0iNjAiLz48Y2lyY2xlIHI9IjUwIi8+PC9nPgogICAgPGNpcmNsZSByPSIzMSIgZmlsbD0iI2E4ZTg4ZiIvPgogICAgPGNpcmNsZSByPSI2IiBmaWxsPSIjMTAyNTJiIi8+CiAgICA8cGF0aCBkPSJNLTY5IDNoMTZsOC0xNyAxMiAzNCAxMS0yNSA5IDhoMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y2ZjBkNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><span>Vinyl<span style="color:var(--vp-accent)">Pi</span></span></button></header>
+    <div class="vp-port-content">
+      <h2 id="vp-port-title" role="status">Restarting web interface…</h2>
+      <p id="vp-port-message">Your new web port is temporary until you confirm it.</p>
+      <dl class="vp-port-addresses"><div><dt>Previous address</dt><dd><code id="vp-port-old"></code></dd></div><div><dt>New address</dt><dd><code id="vp-port-new"></code></dd></div></dl>
+      <p class="vp-port-countdown" id="vp-port-countdown"></p>
+      <p id="vp-port-help">We will reconnect automatically. Confirm the new address within 60 seconds of applying, or the previous settings will be restored.</p>
+      <div class="vp-port-actions"><button type="button" class="vp-button" id="vp-port-revert">Revert now</button><button type="button" class="vp-button" id="vp-port-keep" disabled>Keep new port</button><button type="button" class="vp-button" id="vp-port-done" hidden>Back to settings</button></div>
+
+    </div>
+  </dialog>
+  <dialog class="vp-confirm vp-settings-dialog" id="vp-settings" aria-labelledby="vp-settings-title">
+    <form method="dialog">
+      <h3 id="vp-settings-title">Configuration</h3>
+      <fieldset class="vp-settings-group"><legend>Audio input &amp; encoding</legend>
+      <div class="vp-setting-columns">
+        <label class="vp-setting-field" for="vp-setting-rate"><span>Sample rate</span><select id="vp-setting-rate"><option value="auto">Auto · soundcard capabilities</option><option value="44100">44100 Hz</option><option value="48000">48000 Hz</option></select></label>
+        <label class="vp-setting-field" for="vp-setting-channels"><span>Channels</span><select id="vp-setting-channels"><option value="auto">Auto · prefer stereo</option><option value="2">Stereo · 2 channels</option><option value="1">Mono · 1 channel</option></select></label>
+      </div>
+      <p class="vp-setting-help">Auto must probe a supported rate/channel combination on the selected ALSA device. Stereo support does not prove that both physical inputs carry sound.</p>
+
+      <label class="vp-setting-field" for="vp-setting-bitrate"><span>MP3 bitrate</span><select id="vp-setting-bitrate"><option value="128">128 kb/s</option><option value="192">192 kb/s</option><option value="256">256 kb/s</option><option value="320" selected>320 kb/s</option></select><small>libmp3lame. Recognition uses a separate mono sample, regardless of the stream's channel count.</small></label>
+      </fieldset>
+      <fieldset class="vp-settings-group"><legend>Song recognition</legend>
+      <label class="vp-setting-field" for="vp-setting-interval"><span>Recognition interval</span><select id="vp-setting-interval"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select><small>Capture window: 12 s, mono PCM at 16 kHz. Shorter intervals increase API requests.</small></label>
+      </fieldset>
+      <details class="vp-setting-network vp-log-settings"><summary>Logs</summary><div class="vp-setting-grid"><label class="vp-setting-field" for="vp-setting-logdays"><span>Log retention</span><input id="vp-setting-logdays" type="number" min="0" max="3650" step="1" value="30" required><small>Days; 0 = no age limit.</small></label><label class="vp-setting-field" for="vp-setting-logbytes"><span>Storage limit · bytes</span><input id="vp-setting-logbytes" type="number" min="0" max="1073741824" step="1" value="0" required></label></div><p class="vp-setting-help">VinylPi logs only. 0 = no custom size limit. 64 KiB = 65536 bytes. With a limit, older logs may be removed before the retention period.</p></details><details class="vp-setting-network"><summary>Network settings</summary>
+        <p class="vp-setting-help">Changing the stream address requires updating it in your players. Ports are checked on this device before applying.</p>
+        <div class="vp-setting-columns">
+          <label class="vp-setting-field" for="vp-setting-port"><span>Stream port</span><input id="vp-setting-port" type="number" min="1024" max="65535" value="8001" required></label>
+          <label class="vp-setting-field" for="vp-setting-iceport"><span>Icecast port · internal</span><input id="vp-setting-iceport" type="number" min="1024" max="65535" value="8000" required></label>
+        </div>
+        <label class="vp-setting-field" for="vp-setting-mount"><span>MP3 filename</span><input id="vp-setting-mount" value="vinyl.mp3" maxlength="64" required spellcheck="false"><small>Letters, numbers, hyphens and underscores; ends in .mp3. Used by the proxy and internal Icecast mount.</small></label><label class="vp-setting-field" for="vp-setting-base"><span>Audio stream base URL</span><input id="vp-setting-base" type="text" spellcheck="false" aria-describedby="vp-base-help"><small id="vp-base-help">Uses the HTTPS hostname when set, otherwise the current device address, plus the audio port. The MP3 filename is appended. Web HTTPS does not enable HTTPS for audio.</small></label><label class="vp-protocol-toggle vp-stream-auto" for="vp-setting-base-auto"><input type="checkbox" id="vp-setting-base-auto" checked> Use automatic stream address</label><h4 class="vp-network-heading">Web interface</h4><div class="vp-setting-field"><label class="vp-protocol-toggle" for="vp-setting-http_enabled"><input type="checkbox" id="vp-setting-http_enabled" aria-label="HTTP enabled"> HTTP</label><input id="vp-setting-webport" aria-label="HTTP port" type="number" min="1024" max="65535" required><small>HTTP port</small></div><div class="vp-setting-field"><label class="vp-protocol-toggle" for="vp-setting-https_enabled"><input type="checkbox" id="vp-setting-https_enabled" aria-label="HTTPS enabled"> HTTPS</label><input id="vp-setting-httpsport" aria-label="HTTPS port" type="number" min="1024" max="65535" required><small>HTTPS port · default 8443</small></div><div id="vp-https-fields"><label class="vp-setting-field"><span>HTTPS hostname · optional</span><input id="vp-setting-https_host" type="text" maxlength="253" placeholder="vinylpi.example.net"><small>Must point to this device and match your certificate. Leave empty to use the current address.</small></label><section class="vp-certificate-fields" aria-label="HTTPS certificate"><div class="vp-certificate-heading"><h4>HTTPS certificate</h4><span class="vp-pill" id="vp-tls-status" role="status"></span></div><label class="vp-setting-field"><span>Certificate</span><input type="file" id="vp-tls-chain" accept=".pem,.crt,.cer"></label><label class="vp-setting-field"><span>Private key</span><input type="file" id="vp-tls-key" accept=".pem,.key"></label></section></div><label class="vp-setting-field" for="vp-setting-proxy_host"><span>Reverse proxy hostname · optional</span><input id="vp-setting-proxy_host" type="text" maxlength="253" placeholder="vinylpi.example.net" spellcheck="false"><small>Public name your reverse proxy forwards to this device, for example Nginx Proxy Manager. The proxy handles HTTPS; VinylPi can stay on HTTP. Leave empty if you do not use a proxy.</small></label>
+
+
+
+      </details>
+      <p class="vp-setting-impact" id="vp-setting-impact" role="status" hidden></p>
+
+      <div class="vp-confirm-actions"><button class="vp-button" value="cancel" formnovalidate>Cancel</button><button class="vp-button" id="vp-settings-apply" value="apply" disabled>Apply changes</button></div>
+    </form>
+  </dialog>
+
+<div class="vp-toast" id="vp-toast" role="status" hidden></div></div>
+</body></html>

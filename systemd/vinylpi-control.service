@@ -1,0 +1,30 @@
+[Unit]
+Description=VinylPi local management broker
+After=local-fs.target
+Before=vinylpi-web.service vinylpi-icecast.service vinylstream.service vinylrecognition.service vinylproxy.service
+Wants=vinylpi-web.service
+
+[Service]
+LogNamespace=vinylpi
+Type=notify
+User=root
+Group=vinylpi-web
+WorkingDirectory=/opt/vinylpi
+ExecStart=/usr/bin/python3 -m vinylpi.web_control
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+RuntimeDirectory=vinylpi-control
+RuntimeDirectoryMode=0750
+StateDirectory=vinylpi-control
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/etc/vinylpi
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,39 @@
+/* VinylPi shared brand tokens. MIT. Apply .vinylpi-theme to the app root.
+   Default: follow device. Override with data-theme="light" or "dark".
+   UI labels: Auto | Deep Groove | Paper Sleeve | After Hours.
+   Internal values: auto | vinyl | light | dark. Auto uses Deep Groove for a dark device.
+   Remember the user's choice locally. */
+.vinylpi-theme {
+  color-scheme: light dark;
+  --vp-bg: light-dark(#f7f8f3, #10252b);
+  --vp-panel: light-dark(#fffef8, #173139);
+  --vp-ink: light-dark(#142d31, #f6f0d7);
+  --vp-sub: light-dark(#596d6b, #b5c9cb);
+  --vp-line: light-dark(#dce3d8, #2c4549);
+  --vp-accent: light-dark(#286443, #a8e88f);
+  --vp-soft: light-dark(#e6efdf, #233f37);
+  --vp-log: light-dark(#edf1e9, #071217);
+  --vp-warn: light-dark(#805409, #f0c674);
+  --vp-log-blue: light-dark(#21688b, #8cc6e5);
+  --vp-font-ui: Arial, Helvetica, sans-serif;
+  --vp-font-display: Georgia, "Times New Roman", serif;
+  --vp-font-log: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  color: var(--vp-ink);
+  background: var(--vp-bg);
+  font-family: var(--vp-font-ui);
+}
+.vinylpi-theme[data-theme="light"] { color-scheme: light; }
+.vinylpi-theme[data-theme="vinyl"] { color-scheme: dark; }
+.vinylpi-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --vp-bg: #101112;
+  --vp-panel: #1b1d1f;
+  --vp-ink: #ededeb;
+  --vp-sub: #abaeac;
+  --vp-line: #303336;
+  --vp-accent: #a8e88f;
+  --vp-soft: #252827;
+  --vp-log: #090a0b;
+  --vp-warn: #ecc477;
+  --vp-log-blue: #9ec9df;
+}

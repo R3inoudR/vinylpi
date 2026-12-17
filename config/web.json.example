@@ -1,0 +1,10 @@
+{
+  "port": 8080,
+  "http_enabled": true,
+  "https_enabled": false,
+  "httpsport": 8443,
+  "https_host": "",
+  "proxy_host": "",
+  "logdays": 30,
+  "logbytes": 0
+}

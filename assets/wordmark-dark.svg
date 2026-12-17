@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="20 20 520 180" role="img" aria-labelledby="title desc">
+  <title id="title">VinylPi</title>
+  <desc id="desc">A vinyl record with a green signal wave, followed by VinylPi and Analog soul. Digital reach.</desc>
+  <g transform="translate(112 110)">
+    <circle r="82" fill="#071217" stroke="#486269" stroke-width="2" />
+    <g fill="none" stroke="#27434a" stroke-width="2">
+      <circle r="70" />
+      <circle r="60" />
+      <circle r="50" />
+    </g>
+    <circle r="31" fill="#a8e88f" />
+    <circle r="6" fill="#10252b" />
+    <path d="M-69 3h16l8-17 12 34 11-25 9 8h20" fill="none" stroke="#f6f0d7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="222" y="113" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="700" fill="#f6f0d7">Vinyl<tspan fill="#a8e88f">Pi</tspan>
+  </text>
+</svg>

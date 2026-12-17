@@ -1,0 +1,28 @@
+[Unit]
+Description=VinylPi web interface
+After=network.target vinylpi-control.service vinylpi-airplay-clock.service
+Requires=vinylpi-control.service
+
+[Service]
+LogNamespace=vinylpi
+Type=simple
+User=vinylpi-web
+Group=vinylpi-web
+WorkingDirectory=/opt/vinylpi
+ExecStart=/opt/vinylpi/playback-venv/bin/python -m vinylpi.web_server
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 VINYLPI_PLAYBACK=1
+LoadCredential=tls-cert:/etc/vinylpi/tls-cert.pem
+LoadCredential=tls-key:/etc/vinylpi/tls-key.pem
+StateDirectory=vinylpi-web
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

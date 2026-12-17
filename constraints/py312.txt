@@ -1,0 +1,29 @@
+# Runtime dependency constraints for Python 3.12 on Linux x86_64/aarch64.
+# Seed: successful baseline CI 46478538460, commit 7be474e; validated by the CI matrix.
+# pip/bootstrap and OS packages are outside this runtime constraint set.
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiohttp-retry==2.9.1
+aiosignal==1.4.0
+annotated-types==0.8.0
+attrs==26.1.0
+casttube==0.2.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+frozenlist==1.8.0
+idna==3.20
+ifaddr==0.2.0
+multidict==7.2.1
+propcache==0.5.4
+protobuf==7.36.2
+pychromecast==14.1.1
+pydantic==2.14.4
+pydantic-core==2.50.5
+requests==2.34.2
+shazamio==0.9.0
+shazamio-core==2.0.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+urllib3==2.8.0
+yarl==1.25.1
+zeroconf==0.154.0

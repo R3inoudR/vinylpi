@@ -1,0 +1,2 @@
+# Playback requirement; installers also apply the reviewed per-Python constraints.
+PyChromecast==14.1.1

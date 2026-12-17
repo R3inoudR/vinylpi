@@ -1,0 +1,26 @@
+[Unit]
+Description=VinylPi ALSA capture to Icecast
+After=network-online.target vinylpi-icecast.service sound.target alsa-restore.service
+Wants=network-online.target vinylpi-icecast.service
+
+[Service]
+LogNamespace=vinylpi
+# Credential setup must finish before ExecStartPost restores the mixer profile.
+Type=exec
+DynamicUser=yes
+SupplementaryGroups=audio
+WorkingDirectory=/opt/vinylpi
+EnvironmentFile=/etc/vinylpi/vinylpi.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+LoadCredential=capture-mixer.state:/etc/vinylpi/capture-mixer.state
+ExecStart=/opt/vinylpi/venv/bin/python -m vinylpi.stream
+ExecStartPost=/opt/vinylpi/venv/bin/python -m vinylpi.mixer
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

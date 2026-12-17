@@ -1,0 +1,24 @@
+[Unit]
+Description=VinylPi ICY artwork proxy
+After=network-online.target vinylpi-icecast.service vinylstream.service vinylrecognition.service
+Wants=network-online.target
+Requires=vinylrecognition.service
+
+[Service]
+LogNamespace=vinylpi
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/vinylpi
+EnvironmentFile=/etc/vinylpi/proxy.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+BindReadOnlyPaths=/run/private/vinylmetadata:/run/vinylshared
+ExecStart=/usr/bin/python3 -m vinylpi.proxy
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

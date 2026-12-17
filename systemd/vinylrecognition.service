@@ -1,0 +1,25 @@
+[Unit]
+Description=VinylPi automatic music recognition
+After=network-online.target vinylpi-icecast.service vinylstream.service
+Wants=network-online.target vinylstream.service
+
+[Service]
+LogNamespace=vinylpi
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/vinylpi
+EnvironmentFile=/etc/vinylpi/vinylpi.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+RuntimeDirectory=vinylmetadata
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=restart
+ExecStart=/opt/vinylpi/venv/bin/python -m vinylpi.recognition
+Restart=always
+RestartSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
