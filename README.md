@@ -8,10 +8,9 @@ VinylPi captures a turntable's stereo line output with ALSA, streams MP3 through
 FFmpeg and Icecast, identifies music with ShazamIO, and adds current track artwork
 to an ICY stream for compatible players and apps, including Music Assistant.
 
-**Version 0.2.0.dev0.** `main` is the version in daily use: it runs on the
-author's own Raspberry Pi with Google Cast and AirPlay playback. There is no
-tagged release yet, and installations are not upgraded automatically. Read
-[upgrade and recovery](docs/upgrade-recovery.md) before updating an installation.
+The first public release is [v0.2.0](https://github.com/R3inoudR/vinylpi/releases/tag/v0.2.0).
+Installations are not upgraded automatically. Read
+[upgrade and recovery](docs/upgrade-recovery.md) before updating an existing installation.
 
 ## Device playback
 
