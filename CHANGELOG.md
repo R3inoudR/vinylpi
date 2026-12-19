@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 0.2.0.dev0 (in use on `main`)
+## 0.2.0 — 2026-12-17
 
 - Add a Reverse proxy hostname setting so the web interface works behind a TLS-terminating proxy such as Nginx Proxy Manager, while web HTTPS on the device stays off.
 - Remove development and acceptance reports and the static web design preview from the repository; they remain in Git history.
